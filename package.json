@@ -1,0 +1,22 @@
+{
+  "name": "cycling-windtunnel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "浏览器里的骑行风洞流场可视化与姿势对比系统 (TypeScript + WebGL2)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "esbuild scripts/selfcheck.ts --bundle --platform=node --format=esm --outfile=scripts/.selfcheck.mjs && node scripts/.selfcheck.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:cfd": "node scripts/test-cfd-import.mjs",
+    "test": "npm run typecheck && npm run selfcheck && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  }
+}
